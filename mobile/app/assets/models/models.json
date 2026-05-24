@@ -1,0 +1,22 @@
+{
+  "stub": true,
+  "warning": "Placeholder manifest. Run ml/scripts/make_stub_models.py to generate stub .tflite files, or follow ml/README.md to train real ones.",
+  "model_version": "stub-0.0.0",
+  "input": {
+    "name": "embedding",
+    "shape": [1, 1024],
+    "dtype": "float32",
+    "description": "YAMNet 1024-dim embedding (mean-pooled across frames)"
+  },
+  "stage1": {
+    "file": "cry_detector.tflite",
+    "classes": ["cry", "fuss", "coo_babble", "laugh", "cough_sneeze", "other"],
+    "output_name": "probs"
+  },
+  "stage2": {
+    "file": "cry_reason.tflite",
+    "classes": ["hungry", "tired", "discomfort", "pain", "needs_burping"],
+    "output_name": "probs",
+    "unsure_threshold": 0.55
+  }
+}
